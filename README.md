@@ -1,4 +1,4 @@
-# Proyecto final DS405 · Introducción a Deep Learning
+# Proyecto final · Deep Learning
 
 El proyecto explora tres arquitecturas de redes neuronales en tareas de clasificación. El MLP revisa letras de canciones antes de un set de DJ y la CNN estima la condición corporal de un gato a partir de una foto.
 

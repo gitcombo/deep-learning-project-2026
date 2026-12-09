@@ -20,13 +20,13 @@ Probar el flujo que recibe un MP3 y clasifica su contenido lírico como **CLEAN*
 | Prueba | Archivo o versión | Predicción | Puntaje EXPLICIT | Etiqueta en el nombre | Clase de referencia |
 |---|---|---|---:|---|---|
 | 01 | 50 Cent — In Da Club (Quinoa Jones Edit) (Clean Short Edit) | EXPLICIT | 0.674 | Clean Short Edit | EXPLICIT (confirmado por el usuario) |
-| 02 | Beautiful (feat. Pharrell Williams & Uncle Charlie Wilson) | EXPLICIT | 0.604 | Sin etiqueta | Pendiente |
-| 03 | Ed Sheeran — Shape Of You (Bpm Supreme Remix) (Clean) (Extended) | CLEAN | 0.142 | Clean | Pendiente |
-| 04 | Like Glue | EXPLICIT | 0.576 | Sin etiqueta | Pendiente |
-| 05 | Doo Wop (That Thing) | EXPLICIT | 0.818 | Sin etiqueta | Pendiente |
-| 06 | Linkin Park — Somewhere I Belong (Official Music Video) [4K UPGRADE] | EXPLICIT | 0.540 | Sin etiqueta | Pendiente |
-| 07 | P.O.D. — Goodbye for Now (Official Music Video) | CLEAN | 0.065 | Sin etiqueta | Pendiente |
-| 08 | P.O.D. — Youth of the Nation (Official Music Video) [HD] | EXPLICIT | 0.474 | Sin etiqueta | Pendiente |
+| 02 | Beautiful (feat. Pharrell Williams & Uncle Charlie Wilson) | EXPLICIT | 0.604 | Sin etiqueta | EXPLICIT (confirmado por el usuario) |
+| 03 | Ed Sheeran — Shape Of You (Bpm Supreme Remix) (Clean) (Extended) | CLEAN | 0.142 | Clean | CLEAN (confirmado por el usuario) |
+| 04 | Like Glue | EXPLICIT | 0.576 | Sin etiqueta | EXPLICIT (confirmado por el usuario) |
+| 05 | Doo Wop (That Thing) | EXPLICIT | 0.818 | Sin etiqueta | EXPLICIT (confirmado por el usuario) |
+| 06 | Linkin Park — Somewhere I Belong (Official Music Video) [4K UPGRADE] | EXPLICIT | 0.540 | Sin etiqueta | EXPLICIT (confirmado por el usuario) |
+| 07 | P.O.D. — Goodbye for Now (Official Music Video) | CLEAN | 0.065 | Sin etiqueta | CLEAN (confirmado por el usuario) |
+| 08 | P.O.D. — Youth of the Nation (Official Music Video) [HD] | EXPLICIT | 0.474 | Sin etiqueta | EXPLICIT (confirmado por el usuario) |
 
 ## Análisis
 
