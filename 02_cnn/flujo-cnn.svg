@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Clasificación de una foto de gato con una CNN</title>
+  <desc id="descripcion">La CNN analiza la foto de un gato y estima una clase: Delgaducho, Peso ideal, Gordito u Obeso.</desc>
+  <defs>
+    <marker id="flecha" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#496986"/>
+    </marker>
+  </defs>
+  <rect width="860" height="300" rx="22" fill="#f2f7fc"/>
+  <g fill="none" stroke="#496986" stroke-width="2.5" marker-end="url(#flecha)">
+    <path d="M242 150H325"/>
+    <path d="M490 150H546Q560 150 560 136V65Q560 51 574 51H625"/>
+    <path d="M490 150H546Q560 150 560 136V131Q560 117 574 117H625"/>
+    <path d="M490 150H546Q560 150 560 164V169Q560 183 574 183H625"/>
+    <path d="M490 150H546Q560 150 560 164V235Q560 249 574 249H625"/>
+  </g>
+  <g stroke-width="1.5">
+    <rect x="34" y="104" width="208" height="92" rx="16" fill="#ffffff" stroke="#cbdbe9"/>
+    <rect x="330" y="104" width="160" height="92" rx="16" fill="#163c59" stroke="#163c59"/>
+    <rect x="631" y="25" width="194" height="52" rx="12" fill="#ffffff" stroke="#cbdbe9"/>
+    <rect x="631" y="91" width="194" height="52" rx="12" fill="#ffffff" stroke="#cbdbe9"/>
+    <rect x="631" y="157" width="194" height="52" rx="12" fill="#ffffff" stroke="#cbdbe9"/>
+    <rect x="631" y="223" width="194" height="52" rx="12" fill="#ffffff" stroke="#cbdbe9"/>
+  </g>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="650" fill="#163c59">
+    <text x="138" y="157">Foto de un gato</text>
+    <text x="410" y="157" fill="#ffffff" font-size="26">CNN</text>
+    <text x="728" y="58">Delgaducho</text>
+    <text x="728" y="124">Peso ideal</text>
+    <text x="728" y="190">Gordito</text>
+    <text x="728" y="256">Obeso</text>
+  </g>
+</svg>

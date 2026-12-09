@@ -19,3 +19,9 @@ El modelo procesa letras con TF-IDF (unigramas y bigramas, hasta 20 000 caracter
 3. Ejecutá la celda 6.5 y seleccioná un MP3 en inglés. La demo usa un umbral de 0.35 para marcar **EXPLICIT**.
 
 El checkpoint `mlp_lyricwiki.pt` y el vectorizador `tfidf_lyricwiki.joblib` se generan en Colab. El notebook documenta las métricas sobre el conjunto de letras. El reporte documenta las pruebas del flujo de audio por separado.
+
+## Otros modelos del proyecto
+
+- [Índice del proyecto](../README.md)
+- [02 · CNN para clasificar fotos de gatos](../02_cnn/README.md)
+- [03 · RNN](../03_rnn/README.md)
