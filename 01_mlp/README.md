@@ -2,6 +2,10 @@
 
 El modelo procesa letras con TF-IDF (unigramas y bigramas, hasta 20 000 características) y una red en PyTorch con 128 neuronas ocultas, ReLU, dropout de 0.3 y dos salidas. La clase de referencia del corpus se toma de la columna `Explicit` (0 = CLEAN, 1 = EXPLICIT).
 
+## Flujo de la demo
+
+![Flujo de clasificación: MP3 → Whisper (transcripción en inglés) → MLP → EXPLICIT o CLEAN](flujo-deteccion.svg)
+
 ## Datos y resultados
 
 - [CSV procesado de LyricWiki](data/lyricwiki_anotado.csv). Combina letras recuperadas de [LyricWiki](https://archive.org/details/wiki-lyricsfandomcom) y [anotaciones humanas](https://github.com/rospocher/explicit-lyrics-detection/tree/main/english-reasons). El notebook aplica deduplicación y filtrado adicional antes de entrenar.
