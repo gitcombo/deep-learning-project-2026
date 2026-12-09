@@ -1,15 +1,7 @@
 # Proyecto final · Deep Learning
 
-El proyecto explora tres arquitecturas de redes neuronales en tareas de clasificación. El MLP revisa letras de canciones antes de un set de DJ y la CNN estima la condición corporal de un gato a partir de una foto.
-
-| Modelo | Aplicación | Estado |
-|---|---|---|
-| [01 · MLP](01_mlp/README.md) | Clasificación **CLEAN** o **EXPLICIT** de letras en inglés con TF-IDF, PyTorch y una demo de audio con Whisper | Implementado |
-| [02 · CNN](02_cnn/README.md) | Clasificación de fotos de gatos en cuatro grupos de condición corporal | Entrenado y evaluado, con demo en Colab |
-| [03 · RNN](03_rnn/README.md) | Experimento con una red recurrente | Planificado |
-
-## Clasificación de fotos de gatos
-
-![Foto de un gato → CNN → Delgaducho, Peso ideal, Gordito u Obeso](02_cnn/flujo-cnn.svg)
-
-La CNN obtuvo **0.3395 de F1 macro** en la partición de prueba. El [README de la CNN](02_cnn/README.md) incluye el notebook, las etiquetas, los pesos del modelo y el análisis de los errores.
+| Modelo | Proyecto | README | Colab |
+|---|---|---|---|
+| 01 · MLP | Clasifica letras de canciones en inglés como **CLEAN** o **EXPLICIT**. La demo transcribe archivos MP3 con Whisper. | [README](01_mlp/README.md) | [Abrir Colab](https://colab.research.google.com/drive/1PXpJPfcaP5ii--Pt16gVat7bNijMv0ef) |
+| 02 · CNN | Estima la condición corporal de un gato a partir de una foto y la clasifica como **Delgaducho**, **Peso ideal**, **Gordito** u **Obeso**. | [README](02_cnn/README.md) | [Abrir Colab](https://colab.research.google.com/drive/1_mcNOJMEQzF6vC-K86xXjfGG6NM7XygR) |
+| 03 · RNN | Experimento con una red recurrente. Caso de uso pendiente de definir. | [README](03_rnn/README.md) | Pendiente |
