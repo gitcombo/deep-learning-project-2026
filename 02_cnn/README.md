@@ -1,12 +1,12 @@
-# 02 · CNN para clasificar la condición corporal de gatos
+# 02 · CNN para estimar la condición corporal de gatos
 
-Adaptamos la CNN de clasificación de la clase 7 de DS405. La demo recibe una foto, la convierte a RGB de 128 × 128 y estima uno de cuatro grupos de condición corporal (BCS, por sus siglas en inglés). La CNN tiene dos bloques de convolución 3 × 3, ReLU y MaxPool 2 × 2, con 24 y 48 filtros. Luego usa Flatten y una capa densa de cuatro salidas.
+El modelo estima, a partir de una foto, el grupo de condición corporal del gato. La demo muestra una clase y los cuatro puntajes del modelo.
 
 ![Foto de un gato → CNN → Delgaducho, Peso ideal, Gordito u Obeso](flujo-cnn.svg)
 
-## Datos
+## Dataset
 
-Se usaron 10,000 imágenes de [Cat BCS 10K](https://huggingface.co/datasets/vhboyr/cat_bcs_10k). Gemini generó las etiquetas BCS del catálogo. Las métricas miden el acuerdo con esas etiquetas. Las particiones se estratificaron por clase con semilla 42 y se verificó que no compartieran huellas MD5. El catálogo no incluye un identificador por gato, así que podría haber distintas fotos de un mismo animal en más de una partición.
+Se usaron 10,000 imágenes de [Cat BCS 10K](https://huggingface.co/datasets/vhboyr/cat_bcs_10k). Los BCS del catálogo fueron estimados por Gemini. Las particiones se estratificaron por clase con semilla 42 y se verificó que no compartieran huellas MD5. El catálogo no identifica cada gato, por lo que distintas fotos de un mismo animal podrían aparecer en más de una partición.
 
 | Clase | BCS | Entrenamiento | Validación | Prueba |
 |---|---|---:|---:|---:|
@@ -16,30 +16,46 @@ Se usaron 10,000 imágenes de [Cat BCS 10K](https://huggingface.co/datasets/vhbo
 | Obeso | 8–9 | 422 | 90 | 90 |
 | **Total** | | **7,000** | **1,500** | **1,500** |
 
-El [CSV de etiquetas y particiones](data/etiquetas_particiones.csv) conserva `id`, `md5`, BCS, clase y partición en el orden de la corrida. El notebook descarga las imágenes desde Hugging Face. Se distribuyen aquí las etiquetas utilizadas y los artefactos del experimento. La fuente reúne imágenes de varios catálogos con condiciones de uso propias.
+El [CSV de etiquetas y particiones](data/etiquetas_particiones.csv) conserva `id`, `md5`, BCS, clase y partición. El notebook descarga las imágenes desde el catálogo, que reúne fotos con condiciones de uso de sus fuentes originales.
 
-## Notebook y demo
+## Modelo y entrenamiento
 
-1. Abrí [02_cnn.ipynb](02_cnn.ipynb) en Colab. También podés consultar el [notebook de trabajo](https://colab.research.google.com/drive/1_mcNOJMEQzF6vC-K86xXjfGG6NM7XygR).
-2. Subí [cnn_bcs_muestreo_balanceado.pt](modelos/cnn_bcs_muestreo_balanceado.pt) al panel **Archivos** de Colab, en `/content/`.
-3. Ejecutá la celda **4.1 CNN de la clase 7 adaptada a cuatro clases** y luego **Demo: subí una foto de tu gato**. Seleccioná un archivo JPG, PNG o WebP para obtener la clase estimada y los cuatro puntajes. Para otra foto, volvé a ejecutar la celda de demo.
+La CNN de la clase 7 se adaptó a fotos RGB de 128 × 128. Usa dos bloques de convolución 3 × 3, ReLU y MaxPool 2 × 2, con 24 y 48 filtros, seguidos de Flatten y una salida densa de cuatro clases. Se usaron entropía cruzada, Adam con tasa de 0.001 y lotes de 64 imágenes. Se compararon pérdida ponderada, muestreo balanceado y redimensionamiento con proporción conservada.
 
-Para repetir el entrenamiento, subí también el CSV de etiquetas a `/content/etiquetas_particiones.csv`, configurá el secreto `HF_TOKEN` para descargar las imágenes y ejecutá el notebook en orden. Las celdas de entrenamiento guardan sus propios pesos en el entorno de Colab. En la corrida original se usó una NVIDIA T4.
-
-## Evaluación
-
-Se compararon pérdida ponderada, muestreo balanceado y un redimensionamiento que conserva la proporción. El muestreo balanceado con redimensionamiento directo obtuvo el mejor F1 macro en validación. Se entrenó hasta la época 30 y se seleccionó la **época 24**.
+## Resultados
 
 | Configuración | Mejor F1 macro en validación |
 |---|---:|
 | Pérdida ponderada | 0.2446 |
 | Muestreo balanceado hasta la época 12 | 0.3294 |
-| Muestreo balanceado hasta la época 30 | **0.3376** |
-| Proporción conservada, 12 épocas | 0.3047 |
+| Muestreo balanceado hasta la época 30, checkpoint de la época 24 | **0.3376** |
+| Proporción conservada, hasta la época 12 | 0.3047 |
 
-El checkpoint seleccionado obtuvo **60.07 % de exactitud** y **0.3395 de F1 macro** en las 1,500 imágenes de prueba. Identificó **15 de 90** etiquetas **Obeso** y **7 de 47** etiquetas **Delgaducho**. Un clasificador que siempre devuelve **Peso ideal** alcanzaría por sí solo **69.00 % de exactitud** y **0.2041 de F1 macro** en esa partición. Por eso conviene revisar el F1 macro y los resultados por clase.
+En las 1,500 imágenes de prueba, el checkpoint balanceado obtuvo **60.07 % de exactitud** y **0.3395 de F1 macro**. Clasificó correctamente 15 de 90 imágenes **Obeso** y 7 de 47 **Delgaducho**. Como referencia, predecir siempre **Peso ideal** daría 69.00 % de exactitud y 0.2041 de F1 macro. El detalle por clase y las matrices están en [metricas_checkpoint.json](resultados/metricas_checkpoint.json).
 
-- [Métricas de validación y prueba por clase, con matrices de confusión](resultados/metricas_checkpoint.json).
-- [Reporte de las seis pruebas con fotos propias y diagnóstico de errores](reporte_pruebas_demo_cnn.md).
+## Instalación y ejecución
 
-El redimensionamiento con proporción conservada mostró sobreajuste. De la época 3 a la 12, su F1 macro pasó de 0.3766 a 0.6644 en una muestra de entrenamiento y de 0.2661 a 0.3047 en validación, mientras la pérdida de validación subió de 1.209 a 1.522. El desbalance del catálogo y el uso de etiquetas generadas a partir de fotos limitan el alcance de la evaluación. La demo es experimental.
+1. Abrí [02_cnn.ipynb](02_cnn.ipynb) en Colab o usá el [notebook de trabajo](https://colab.research.google.com/drive/1_mcNOJMEQzF6vC-K86xXjfGG6NM7XygR). Usa Python 3, PyTorch, torchvision, Pillow, pandas y scikit-learn. Para entrenar se usó una NVIDIA T4.
+2. Para usar los pesos entrenados, subí [cnn_bcs_muestreo_balanceado.pt](modelos/cnn_bcs_muestreo_balanceado.pt) a `/content/`. Ejecutá **4.1 CNN de la clase 7 adaptada a cuatro clases** y luego **Demo: subí una foto de tu gato**. Seleccioná un JPG, PNG o WebP.
+3. Para reproducir el entrenamiento, subí también el CSV a `/content/etiquetas_particiones.csv`, configurá el secreto `HF_TOKEN` para descargar el catálogo y ejecutá el notebook en orden.
+
+## Pruebas con fotos propias
+
+Las referencias son las clases reportadas en el [reporte de la demo](reporte_pruebas_demo_cnn.md). La foto se clasificó con el checkpoint balanceado de la época 24.
+
+| Foto | Predicción | Puntaje | Referencia reportada | Resultado |
+|---|---|---:|---|---|
+| 1 | Peso ideal | 89.2 % | Gordito | Discrepancia |
+| 2 | Peso ideal | 100.0 % | Pendiente | Pendiente |
+| 3 | Peso ideal | 98.4 % | Pendiente | Pendiente |
+| 4 | Peso ideal | 79.2 % | Pendiente | Pendiente |
+| 5 | Obeso | 76.1 % | Delgaducho | Discrepancia |
+| 6 | Gordito | 61.2 % | Peso ideal | Discrepancia |
+
+## Conclusiones y aprendizajes
+
+- **Peso ideal** representa la mayoría de las fotos. El muestreo balanceado subió el F1 macro frente a la pérdida ponderada, aunque repitió ejemplos minoritarios y la detección de **Delgaducho** y **Obeso** siguió baja.
+- Con proporción conservada, la pérdida de validación subió de 1.209 a 1.522 entre las épocas 3 y 12 mientras el F1 de una muestra de entrenamiento pasó de 0.3766 a 0.6644. Es una señal de sobreajuste.
+- La postura, el encuadre y las etiquetas estimadas por Gemini pudieron contribuir a los errores. Su efecto individual quedó sin medir. Las fotos propias mostraron confusiones con puntajes altos y tres referencias siguen pendientes. La evaluación mide el acuerdo con el catálogo y las referencias reportadas en la demo.
+
+[Volver al índice](../README.md)
