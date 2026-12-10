@@ -41,16 +41,16 @@ En las 1,500 imágenes de prueba, el checkpoint balanceado obtuvo **60.07 % de e
 
 ## Pruebas con fotos propias
 
-Las referencias son las clases reportadas en el [reporte de la demo](reporte_pruebas_demo_cnn.md). La foto se clasificó con el checkpoint balanceado de la época 24.
+Las referencias son las clases reportadas en el [reporte de la demo](reporte_pruebas_demo_cnn.md). Las seis fotos se clasificaron con el checkpoint balanceado de la época 24. El número de cada prueba enlaza a la imagen utilizada.
 
 | Foto | Predicción | Puntaje | Referencia reportada | Resultado |
 |---|---|---:|---|---|
-| 1 | Peso ideal | 89.2 % | Gordito | Discrepancia |
-| 2 | Peso ideal | 100.0 % | Pendiente | Pendiente |
-| 3 | Peso ideal | 98.4 % | Pendiente | Pendiente |
-| 4 | Peso ideal | 79.2 % | Pendiente | Pendiente |
-| 5 | Obeso | 76.1 % | Delgaducho | Discrepancia |
-| 6 | Gordito | 61.2 % | Peso ideal | Discrepancia |
+| [1](fotos-demo/foto-01.png) <img src="fotos-demo/foto-01.png" alt="Gato blanco y gris de perfil junto a su plato" width="150"> | Peso ideal | 89.2 % | Gordito | Discrepancia |
+| [2](fotos-demo/foto-02.png) <img src="fotos-demo/foto-02.png" alt="Gato blanco y negro recostado" width="150"> | Peso ideal | 100.0 % | Pendiente | Pendiente |
+| [3](fotos-demo/foto-03.png) <img src="fotos-demo/foto-03.png" alt="Gato claro sentado sobre el piso" width="150"> | Peso ideal | 98.4 % | Pendiente | Pendiente |
+| [4](fotos-demo/foto-04.png) <img src="fotos-demo/foto-04.png" alt="Gato gris y blanco sentado junto a una malla" width="150"> | Peso ideal | 79.2 % | Pendiente | Pendiente |
+| [5](fotos-demo/foto-05.png) <img src="fotos-demo/foto-05.png" alt="Gato gris recostado sobre gradas de terracota" width="150"> | Obeso | 76.1 % | Delgaducho | Discrepancia |
+| [6](fotos-demo/foto-06.png) <img src="fotos-demo/foto-06.png" alt="Gato blanco y gris recostado con collar naranja" width="150"> | Gordito | 61.2 % | Peso ideal | Discrepancia |
 
 ## Conclusiones y aprendizajes
 
