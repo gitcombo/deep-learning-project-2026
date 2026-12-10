@@ -4,7 +4,7 @@
 
 **Carné:** 20077954
 
-Proyecto final del curso DS405. Se implementaron tres arquitecturas para clasificar letras de canciones, imágenes y secuencias de audio.
+Proyecto final del curso PDDS Machine Learning. Se implementaron tres arquitecturas para clasificar letras de canciones, imágenes y secuencias de audio.
 
 | Modelo | Objetivo | Dataset | Documentación | Colab |
 |---|---|---|---|---|
